@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moodly</title>
+<meta name="description" content="Pin what you feel. Moodly re-ranks your feed to match your mood.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="logo" href="#/" aria-label="Moodly home">moodly</a>
+  <form class="search" id="searchForm" role="search">
+    <input id="q" type="search" placeholder="Search pins, tags or people" aria-label="Search" autocomplete="off" list="suggest">
+    <datalist id="suggest"></datalist>
+    <input id="color" type="color" value="#5b3fd0" title="Search by colour" aria-label="Search by colour">
+  </form>
+  <nav id="nav" aria-label="Main"></nav>
+</header>
+<div class="moods" id="moods" role="radiogroup" aria-label="Mood"></div>
+<main id="main" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

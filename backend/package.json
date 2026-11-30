@@ -1,0 +1,12 @@
+{
+  "name": "moodly-backend",
+  "version": "1.0.0",
+  "description": "Moodly API - mood-based pin board (SRS v1.0)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/api.test.js"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

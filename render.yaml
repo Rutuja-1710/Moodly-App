@@ -1,0 +1,26 @@
+# Render Blueprint: creates the API and the website together.
+services:
+  - type: web
+    name: moodly-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_ORIGIN
+        sync: false        # paste your website URL, e.g. https://moodly-web.onrender.com
+      - key: MOD_PASSWORD
+        sync: false        # password for the seeded "moderator" account
+  - type: web
+    name: moodly-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: node build.js
+    staticPublishPath: dist
+    envVars:
+      - key: API_URL
+        sync: false        # paste your API URL, e.g. https://moodly-api.onrender.com
